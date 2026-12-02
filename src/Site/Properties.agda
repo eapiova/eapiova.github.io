@@ -139,6 +139,7 @@ talks-newest-first = from-yes (linked? _≥?_ (map (ordinal ∘ start ∘ Talk.w
 
 assets-complete : ∀ x → x ∈ allAssets
 assets-complete cvPdf         = here refl
+assets-complete til26         = there (there (there (there (there (there (there (there (there (there (there (there (there (there (here refl))))))))))))))
 assets-complete tpp26         = there (here refl)
 assets-complete pc26          = there (there (here refl))
 assets-complete sstt26        = there (there (there (here refl)))

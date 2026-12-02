@@ -26,6 +26,7 @@ trendsInLogic = record talk
   ; when   = on (26 nov 2026)
   ; topic  = "strong inequality in observational type theory"
   ; credit = just (t "Based on an idea by " · who petrakis · t ".")
+  ; slides = just til26
   }
 
 tpp = record talk
