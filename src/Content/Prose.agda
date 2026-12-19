@@ -51,6 +51,9 @@ intro =
           · a logicGroup "Logic group"
           · t " (" · a logicGroupDept "department page" · t ")"
           · t " led by " · who schuster · t " and " · who masini · t ", supervised by " · who zorzi · t " and " · who mastroeni · t ".")
+  ∷ para (t "Since November 2026 I have been visiting the Graduate School of Mathematics at "
+          · a (ext "https://www.math.nagoya-u.ac.jp/en/") "Nagoya University"
+          · t ", hosted by the group of " · who kihara · t ".")
   ∷ para (t "I work on formalised proof theory for modal logic, constructive and computable real analysis, nuclei for substructural logics and categorical logic. A fuller introduction is on the "
           · a (page research) "research page" · t ".")
   ∷ []

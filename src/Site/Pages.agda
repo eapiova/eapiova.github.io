@@ -22,7 +22,7 @@ open import Site.Ids
 open import Site.Types
 open import Site.Util using (_==_; andList; sortBy; filterᵇ)
 open import Site.Bibliography
-open import Content.Talks using (allTalks)
+open import Content.Talks using (allTalks; coauthorTalks)
 open import Content.Software using (projects; archive)
 open import Content.Prose
 open import Content.People using (andWho)
@@ -53,9 +53,11 @@ module _ (today : Date) (x : Talk) where
     line =
       eventRef · maybe (t ", " ·_) [] detail · t (", " ++ place) · maybe (t ", " ·_) [] remark · t "."
       · (if upcoming then t " " · it "Upcoming." else [])
+      · maybe (λ p → t " Presented by " · andWho (p ∷ []) · t ".") [] speaker
       · joint coauthors
       · maybe (λ c → t " " · c) [] credit
       · maybe (λ f → t " " · a (asset f) "Slides" · t ".") [] slides
+      · maybe (λ u → t " " · a (ext u) "Slides" · t ".") [] slidesUrl
 
   -- The sentence for the home page, in the right tense.
   talkNews : News
@@ -78,6 +80,8 @@ byYear (x ∷ xs) with byYear xs
 talksBody : Date → List Block
 talksBody today =
   concatMap (λ (y , ts) → h2 (t (show y)) ∷ entries (map (talkEntry today) ts) ∷ []) (byYear allTalks)
+  L.++ h2 (t "Presented by co-authors")
+  ∷ entries (map (talkEntry today) coauthorTalks) ∷ []
 
 ------------------------------------------------------------------------
 -- Home

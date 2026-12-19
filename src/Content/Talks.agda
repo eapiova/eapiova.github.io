@@ -8,6 +8,7 @@ module Content.Talks where
 
 open import Data.List.Base using (List; []; _∷_)
 open import Data.Maybe.Base using (just)
+open import Data.String.Base using (String)
 
 open import Html
 open import Site.Date
@@ -116,3 +117,22 @@ ictcsTalk = record talk
 allTalks : List Talk
 allTalks = trendsInLogic ∷ tpp ∷ proofAndComputation ∷ pacman ∷ sstt
          ∷ dagstuhl ∷ overlay ∷ ictcsTalk ∷ []
+
+-- Joint work presented by a co-author: listed on the talks page only,
+-- never in the home page's news.
+types26 : Talk
+types26 = record talk
+  { title     = "A Cubical Path from Algebra to Analysis"
+  ; event     = "TYPES 2026"
+  ; site      = just "https://web.archive.org/web/20261122095829/https://types2026.cse.chalmers.se/"
+  ; detail    = just (t "the 32nd International Conference on Types for Proofs and Programs")
+  ; place     = "Chalmers University of Technology and University of Gothenburg, Gothenburg, Sweden"
+  ; city      = just "Gothenburg"
+  ; when      = from 4 may 2026 to 8 may 2026
+  ; topic     = "a cubical path from algebra to analysis"
+  ; speaker   = just molena
+  ; coauthors = molena ∷ turekGrzybowski ∷ []
+  }
+
+coauthorTalks : List Talk
+coauthorTalks = types26 ∷ []

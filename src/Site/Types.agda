@@ -41,13 +41,15 @@ record Talk : Set where
     coauthors : List Person
     credit    : Maybe Inlines
     slides    : Maybe Asset
+    slidesUrl : Maybe String     -- slides hosted elsewhere (e.g. a co-author's)
+    speaker   : Maybe Person     -- nothing: I gave the talk
 
 -- Defaults for the optional fields; content overrides the rest.
 talk : Talk
 talk = record
   { title = ""; event = ""; site = nothing; detail = nothing; place = ""; city = nothing
   ; remark = nothing; when = on (1 jan 1970); topic = ""; coauthors = []
-  ; credit = nothing; slides = nothing }
+  ; credit = nothing; slides = nothing; slidesUrl = nothing; speaker = nothing }
 
 ------------------------------------------------------------------------
 -- Publications
