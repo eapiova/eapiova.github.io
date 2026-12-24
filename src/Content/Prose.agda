@@ -91,7 +91,7 @@ researchBody =
 reports : List Block
 reports =
     h2 (t "Reports")
-  ∷ para (t "Ingo Blechschmidt, Liron Cohen, Thierry Coquand, " · who schuster · t " and Riccardo Borsetto. " · dagstuhlTitle
+  ∷ para (who blechschmidt · t ", " · who cohen · t ", " · who coquand · t ", " · who schuster · t " and Riccardo Borsetto. " · dagstuhlTitle
           · t " (Dagstuhl Seminar 26121). " · it "Dagstuhl Reports"
           · t " 16(3), pp. 75–97, 2026. " · a dagstuhlReport "doi:10.4230/DagRep.16.3.75"
           · t ". I was the editorial collector.")
