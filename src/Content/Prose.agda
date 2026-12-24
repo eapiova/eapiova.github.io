@@ -32,6 +32,9 @@ identifiers =
   ∷ a (ext "https://scholar.google.com/citations?user=9rLY-WgAAAAJ") "Google Scholar"
   ∷ []
 
+koreaLogicDay : Target
+koreaLogicDay = ext "https://korealogicday.org/2027/"
+
 dagstuhlReport : Target
 dagstuhlReport = ext "https://doi.org/10.4230/DagRep.16.3.75"
 
@@ -142,7 +145,7 @@ cvBody =
   ∷ h2 (t "Service")
   ∷ ul ((t "Editorial collector, " · it "Dagstuhl Reports" · t " 16(3), 2026 (" · a dagstuhlReport "Seminar 26121" · t ").") ∷ [])
   ∷ h2 (t "Schools and meetings")
-  ∷ ul ((a (ext "https://korealogicday.org/2027/") "Korea Logic Day 2027" · t ", Seoul (14–15 January 2027)") ∷
+  ∷ ul ((a koreaLogicDay "Korea Logic Day 2027" · t ", Seoul (14–15 January 2027)") ∷
         map t ( "TPP 2026"
               ∷ "‘Proof and Computation’ Autumn School 2026"
               ∷ "Dagstuhl Seminar 26121"

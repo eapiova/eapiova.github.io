@@ -89,6 +89,12 @@ talksBody today =
 otherNews : List News
 otherNews = news (20 jul 2026) (appeared glivenko) ∷ []
 
+-- Events attended without a talk: announced under "Upcoming" until the
+-- day they start, never listed under "Recent" (the CV keeps them).
+attending : List News
+attending = news (14 jan 2027)
+  (t "Attending " · a koreaLogicDay "Korea Logic Day 2027" · t " in Seoul (14–15 January).") ∷ []
+
 -- How many past items the home page shows.
 recentMax : ℕ
 recentMax = 5
@@ -103,7 +109,7 @@ dated n = stamp (iso (News.at n)) (showShortYear (News.at n)) , News.body n
 upcomingNews : Date → List (Margin × Inlines)
 upcomingNews today =
   map dated (sortBy (λ m n → News.at m ≤ᵈ News.at n)
-              (filterᵇ (λ n → today ≤ᵈ News.at n) (allNews today)))
+              (filterᵇ (λ n → today ≤ᵈ News.at n) (attending L.++ allNews today)))
 
 -- Already happened, newest first, at most recentMax.
 recentNews : Date → List (Margin × Inlines)
