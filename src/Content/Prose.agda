@@ -32,6 +32,9 @@ identifiers =
   ∷ a (ext "https://scholar.google.com/citations?user=9rLY-WgAAAAJ") "Google Scholar"
   ∷ []
 
+dagstuhlReport : Target
+dagstuhlReport = ext "https://doi.org/10.4230/DagRep.16.3.75"
+
 dagstuhlTitle : Inlines
 dagstuhlTitle = b "‘Proof Systems in Actual Practice: Reasoning and Computation’"
 
@@ -85,9 +88,10 @@ researchBody =
 reports : List Block
 reports =
     h2 (t "Reports")
-  ∷ para (t "Editorial collector for the report from Dagstuhl Seminar 26121, " · dagstuhlTitle
-          · t ", " · it "Dagstuhl Reports"
-          · t " Vol. 16 Issue 3, in production (doi: 10.4230/DagRep.16.3.1, not yet active).")
+  ∷ para (t "Ingo Blechschmidt, Liron Cohen, Thierry Coquand, " · who schuster · t " and Riccardo Borsetto. " · dagstuhlTitle
+          · t " (Dagstuhl Seminar 26121). " · it "Dagstuhl Reports"
+          · t " 16(3), pp. 75–97, 2026. " · a dagstuhlReport "doi:10.4230/DagRep.16.3.75"
+          · t ". I was the editorial collector.")
   ∷ []
 
 ------------------------------------------------------------------------
@@ -136,9 +140,10 @@ cvBody =
        ∷ t "Mathematics and Physics teacher, Liceo (Veneto), 2019-2020."
        ∷ [])
   ∷ h2 (t "Service")
-  ∷ ul ((t "Editorial collector, " · it "Dagstuhl Reports" · t " Vol. 16 (Seminar 26121).") ∷ [])
+  ∷ ul ((t "Editorial collector, " · it "Dagstuhl Reports" · t " 16(3), 2026 (" · a dagstuhlReport "Seminar 26121" · t ").") ∷ [])
   ∷ h2 (t "Schools and meetings")
-  ∷ ul (map t ( "TPP 2026"
+  ∷ ul ((a (ext "https://korealogicday.org/2027/") "Korea Logic Day 2027" · t ", Seoul (14–15 January 2027)") ∷
+        map t ( "TPP 2026"
               ∷ "‘Proof and Computation’ Autumn School 2026"
               ∷ "Dagstuhl Seminar 26121"
               ∷ "TYPES 2026"
