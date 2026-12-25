@@ -5,6 +5,7 @@
 module Content.Prose where
 
 open import Data.List.Base using (List; []; _∷_; map)
+open import Data.Maybe.Base using (just; nothing)
 open import Data.String.Base using (String)
 
 open import Html
@@ -38,9 +39,6 @@ koreaLogicDay = ext "https://korealogicday.org/2027/"
 dagstuhlReport : Target
 dagstuhlReport = ext "https://doi.org/10.4230/DagRep.16.3.75"
 
-dagstuhlTitle : Inlines
-dagstuhlTitle = b "‘Proof Systems in Actual Practice: Reasoning and Computation’"
-
 ------------------------------------------------------------------------
 -- Home
 
@@ -60,8 +58,7 @@ intro =
   ∷ para (t "Since November 2026 I have been visiting the Graduate School of Mathematics at "
           · a (ext "https://www.math.nagoya-u.ac.jp/en/") "Nagoya University"
           · t ", hosted by the group of " · who kihara · t ".")
-  ∷ para (t "I work on formalised proof theory for modal logic, constructive and computable real analysis, nuclei for substructural logics and categorical logic. A fuller introduction is on the "
-          · a (page research) "research page" · t ".")
+  ∷ para (t "I work on formalised proof theory for modal logic, constructive and computable real analysis, nuclei for substructural logics and categorical logic.")
   ∷ []
 
 contactItems : List Inlines
@@ -86,40 +83,30 @@ researchBody =
   ∷ []
 
 ------------------------------------------------------------------------
--- Publications: the part that is not a publication record
-
-reports : List Block
-reports =
-    h2 (t "Reports")
-  ∷ para (who blechschmidt · t ", " · who cohen · t ", " · who coquand · t ", " · who schuster · t " and Riccardo Borsetto. " · dagstuhlTitle
-          · t " (Dagstuhl Seminar 26121). " · it "Dagstuhl Reports"
-          · t " 16(3), pp. 75–97, 2026. " · a dagstuhlReport "doi:10.4230/DagRep.16.3.75"
-          · t ". I was the editorial collector.")
-  ∷ []
-
-------------------------------------------------------------------------
 -- Teaching, CV, contact
 
 teachingBody : List Block
 teachingBody =
-  ul ( (b "Tutor" · t ", University of Verona, 2024-2026: Foundations of Mathematics I, taught by " · who schuster · t " ("
-        · a (ext "https://www.corsi.univr.it/?ent=cs&id=418&menu=studiare&tab=insegnamenti&aa=2024/2025&codiceCs=S20&codins=4S02752&discr=&discrCd=&lang=en") "2024/25" · t ", "
-        · a (ext "https://www.corsi.univr.it/?ent=cs&id=1293&menu=studiare&tab=insegnamenti&aa=2025/2026&codiceCs=S20R&codins=4S02752&discr=&discrCd=&lang=en") "2025/26"
-        · t "). Exercise classes; in 2025/26 also marking of submitted exercises.")
-     ∷ (b "Tutor" · t ", University of Verona, 2025-2026: " · a (ext "https://www.corsi.univr.it/?ent=cs&id=1352&menu=studiare&tab=insegnamenti&aa=2025/2026&codiceCs=S72R&codins=4S001096&discr=&discrCd=&lang=en") "Mathematical Logic"
-        · t ", taught by " · who schuster · t ". Exercise classes.")
-     ∷ (b "Tutor" · t ", University of Verona, 2024-2025: " · a (ext "https://www.corsi.univr.it/?ent=cs&id=389&menu=studiare&tab=insegnamenti&aa=2024/2025&codiceCs=S72&codins=4S001104&discr=&discrCd=&lang=en") "Advanced Course in Foundations of Mathematics"
-        · t ", taught by " · who schuster · t " and " · who zorzi · t ". Exercise classes.")
-     ∷ (b "Tutor" · t ", University of Padua, 2021-2023: Logic, taught by " · who maietti · t " ("
-        · a (ext "https://www.math.unipd.it/~maietti/lez22.html") "2021/22" · t ", "
-        · a (ext "https://www.math.unipd.it/~maietti/lez23.html") "2022/23"
-        · t "). Exercise classes; also exam invigilation, under a separate contract.")
-     ∷ (b "Tutor" · t ", University of Padua, 2021-2023: Computability, taught by " · who baldan · t " ("
-        · a (ext "https://web.archive.org/web/20220523022657/http://www.math.unipd.it/~baldan/Computability/") "2021/22" · t ", "
-        · a (ext "https://web.archive.org/web/20230206040340/http://www.math.unipd.it/~baldan/Computability/") "2022/23"
-        · t "). Exercise classes.")
-     ∷ (b "Mathematics and Physics teacher" · t ", Liceo (Veneto), 2019-2020.")
-     ∷ [])
+  entries
+    ( entry (tag "2024–2026") nothing (just (t "Foundations of Mathematics I"))
+        (t "Tutor, University of Verona. Exercise classes; in 2025/26 also marking of submitted exercises. Taught by " · who schuster · t ".")
+        (a (ext "https://www.corsi.univr.it/?ent=cs&id=418&menu=studiare&tab=insegnamenti&aa=2024/2025&codiceCs=S20&codins=4S02752&discr=&discrCd=&lang=en") "course page 2024/25" ∷ a (ext "https://www.corsi.univr.it/?ent=cs&id=1293&menu=studiare&tab=insegnamenti&aa=2025/2026&codiceCs=S20R&codins=4S02752&discr=&discrCd=&lang=en") "2025/26" ∷ [])
+    ∷ entry (tag "2025–2026") nothing (just (t "Mathematical Logic"))
+        (t "Tutor, University of Verona. Exercise classes. Taught by " · who schuster · t ".")
+        (a (ext "https://www.corsi.univr.it/?ent=cs&id=1352&menu=studiare&tab=insegnamenti&aa=2025/2026&codiceCs=S72R&codins=4S001096&discr=&discrCd=&lang=en") "course page" ∷ [])
+    ∷ entry (tag "2024–2025") nothing (just (t "Advanced Course in Foundations of Mathematics"))
+        (t "Tutor, University of Verona. Exercise classes. Taught by " · who schuster · t " and " · who zorzi · t ".")
+        (a (ext "https://www.corsi.univr.it/?ent=cs&id=389&menu=studiare&tab=insegnamenti&aa=2024/2025&codiceCs=S72&codins=4S001104&discr=&discrCd=&lang=en") "course page" ∷ [])
+    ∷ entry (tag "2021–2023") nothing (just (t "Logic"))
+        (t "Tutor, University of Padua. Exercise classes; also exam invigilation, under a separate contract. Taught by " · who maietti · t ".")
+        (a (ext "https://www.math.unipd.it/~maietti/lez22.html") "course page 2021/22" ∷ a (ext "https://www.math.unipd.it/~maietti/lez23.html") "2022/23" ∷ [])
+    ∷ entry (tag "2021–2023") nothing (just (t "Computability"))
+        (t "Tutor, University of Padua. Exercise classes. Taught by " · who baldan · t ".")
+        (a (ext "https://web.archive.org/web/20220523022657/http://www.math.unipd.it/~baldan/Computability/") "course page 2021/22" ∷ a (ext "https://web.archive.org/web/20230206040340/http://www.math.unipd.it/~baldan/Computability/") "2022/23" ∷ [])
+    ∷ entry (tag "2019–2020") nothing (just (t "Mathematics and Physics"))
+        (t "Teacher, Liceo (Veneto).")
+        ([])
+    ∷ [])
   ∷ []
 
 cvBody : List Block

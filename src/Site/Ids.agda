@@ -7,7 +7,7 @@
 
 module Site.Ids where
 
-open import Data.Bool.Base using (if_then_else_)
+open import Data.Bool.Base using (Bool; true; false; if_then_else_)
 open import Data.List.Base using (List; []; _∷_)
 open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.String.Base using (String; _++_)
@@ -27,8 +27,14 @@ allPages = home ∷ research ∷ publications ∷ talks ∷ teaching
 
 -- The primary navigation; the site name links home.
 navigation : List Page
-navigation = research ∷ publications ∷ talks ∷ teaching
-           ∷ software ∷ cv ∷ contact ∷ []
+navigation = publications ∷ talks ∷ teaching ∷ software ∷ contact ∷ []
+
+-- Pages that are built but linked from nowhere and not indexed.  To show
+-- one again, remove its line here and add it to `navigation`.
+isHidden : Page → Bool
+isHidden research = true
+isHidden cv       = true
+isHidden _        = false
 
 path : Page → String
 path home         = "index.html"
@@ -69,7 +75,7 @@ pageTitle research     = "Research"
 pageTitle publications = "Publications"
 pageTitle talks        = "Talks"
 pageTitle teaching     = "Teaching"
-pageTitle software     = "Software / Formalisations"
+pageTitle software     = "Software and formalisations"
 pageTitle cv           = "Curriculum vitae"
 pageTitle contact      = "Contact"
 
@@ -87,16 +93,17 @@ description contact      = "Academic contact details and scholarly identifiers f
 -- Publications
 
 data PubId : Set where
-  glivenko namor ictcs jlc : PubId
+  glivenko namor ictcs jlc dagstuhl26121 : PubId
 
 allPubIds : List PubId
-allPubIds = glivenko ∷ namor ∷ ictcs ∷ jlc ∷ []
+allPubIds = glivenko ∷ namor ∷ ictcs ∷ jlc ∷ dagstuhl26121 ∷ []
 
 pubKey : PubId → String
 pubKey glivenko = "borsetto-fellin-uustalu-wan-2026-glivenko"
 pubKey namor    = "borsetto-zorzi-2025-namor"
 pubKey ictcs    = "borsetto-zorzi-2025-ictcs"
 pubKey jlc      = "borsetto-zorzi-s4dot2-jlc"
+pubKey dagstuhl26121 = "blechschmidt-et-al-2026-dagstuhl-26121"
 
 ------------------------------------------------------------------------
 -- Static files (checked to exist under static/ when the site is built)

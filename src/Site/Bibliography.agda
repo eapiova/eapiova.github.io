@@ -22,6 +22,7 @@ open import Site.Date using (When; on; from_to_; iso)
 open import Site.Types
 open import Site.Util using (_==_; _≤ˢ_; sortBy; filterᵇ; andList)
 open import Content.Publications using (pub)
+open import Content.People using (andWho)
 
 open Publication
 
@@ -87,13 +88,17 @@ landing p with doi p | url p
 -- Authors. Title. Where, publisher volume, pages, year.
 citation : Publication → Inlines
 citation p =
-  t (andList (map fullName (authors p)) ++ ". ")
+  andWho (authors p) · t ". "
   · maybe (λ x → a x (title p)) (t (title p)) (landing p) · t ". "
-  · whereabouts (status p)
+  · whereabouts (kind p) (status p) · maybe (λ s → t (" " ++ s)) [] (note p)
   where
-  whereabouts : Status → Inlines
-  whereabouts (submitted v) = t ("Submitted to " ++ v ++ ", " ++ show (year p) ++ ".")
-  whereabouts published =
+  whereabouts : Kind → Status → Inlines
+  whereabouts report published =
+    it (venue p) · t (maybe (" " ++_) "" (volume p) ++ maybe (λ n → "(" ++ n ++ ")") "" (issue p))
+    · maybe (λ r → t (", pages " ++ range "–" r)) [] (pages p)
+    · t (", " ++ show (year p) ++ ".")
+  whereabouts _ (submitted v) = t ("Submitted to " ++ v ++ ", " ++ show (year p) ++ ".")
+  whereabouts _ published =
     t "In " · it (venue p) · comma (address p)
     · comma (maybe (λ s → just (s ++ maybe (" " ++_) "" (volume p))) nothing (publisher p))
     · maybe (λ r → t (", pages " ++ range "–" r)) [] (pages p)
@@ -110,10 +115,15 @@ pubLinks i = doiLink L.++ paperLink L.++ map (λ (l , u) → a (ext u) l) (artif
 pubEntry : PubId → Entry
 pubEntry i = entry (tag ("[" ++ label i ++ "]")) (just i) nothing (citation (pub i)) (pubLinks i)
 
-isPublished isSubmitted : PubId → Bool
-isPublished i with status (pub i)
-... | published   = true
-... | submitted _ = false
+-- The sections of the publications page: papers by status, then reports.
+isPublished isSubmitted isReport : PubId → Bool
+isPublished i with kind (pub i) | status (pub i)
+... | report | _           = false
+... | _      | published   = true
+... | _      | submitted _ = false
+isReport i with kind (pub i)
+... | report = true
+... | _      = false
 isSubmitted i with status (pub i)
 ... | published   = false
 ... | submitted _ = true
@@ -164,6 +174,13 @@ private
 bibtexEntry : PubId → String
 bibtexEntry i with kind p | proceedings p
   where p = pub i
+... | report | _ = entry′ "article" i
+    ( field′ "author" (names (authors p))
+    ∷ field′ "title" ("{" ++ tex (title p) ++ "}")
+    ∷ field′ "journal" (venue p)
+    ∷ opt "volume" (volume p) L.++ opt "number" (issue p) L.++ pagesOf p
+    L.++ field′ "year" (show (year p)) ∷ links′ p )
+  where p = pub i
 ... | article | _ = entry′ "article" i
     ( field′ "author" (names (authors p))
     ∷ field′ "title" ("{" ++ tex (title p) ++ "}")
@@ -198,6 +215,13 @@ bibtexEntry i with kind p | proceedings p
 
 biblatexEntry : PubId → String
 biblatexEntry i with kind p | proceedings p
+  where p = pub i
+... | report | _ = entry′ "article" i
+    ( field′ "author" (names (authors p))
+    ∷ field′ "title" (tex (title p))
+    ∷ field′ "journaltitle" (venue p)
+    ∷ opt "volume" (volume p) L.++ opt "number" (issue p) L.++ pagesOf p
+    L.++ field′ "date" (show (year p)) ∷ links′ p )
   where p = pub i
 ... | article | _ = entry′ "article" i
     ( field′ "author" (names (authors p))

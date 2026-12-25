@@ -10,7 +10,7 @@ open import Data.Maybe.Base using (just; nothing)
 open import Data.Product.Base using (_,_)
 open import Data.String.Base using (String)
 
-open import Site.Ids using (PubId; glivenko; namor; ictcs; jlc)
+open import Site.Ids using (PubId; glivenko; namor; ictcs; jlc; dagstuhl26121)
 open import Site.Types
 open import Content.People
 open import Site.Date
@@ -91,4 +91,16 @@ pub jlc = record publication
   ; year      = 2026
   ; status    = submitted "the Journal of Logic and Computation"
   ; artifacts = ("formalisation" , s4dot2Repo) ∷ []
+  }
+pub dagstuhl26121 = record publication
+  { kind      = report
+  ; authors   = blechschmidt ∷ cohen ∷ coquand ∷ schuster ∷ borsetto ∷ []
+  ; title     = "Proof Systems in Actual Practice: Reasoning and Computation (Dagstuhl Seminar 26121)"
+  ; venue     = "Dagstuhl Reports"
+  ; volume    = just "16"
+  ; issue     = just "3"
+  ; pages     = just (75 , 97)
+  ; year      = 2026
+  ; doi       = just "10.4230/DagRep.16.3.75"
+  ; note      = just "I was the editorial collector."
   }

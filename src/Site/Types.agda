@@ -55,7 +55,7 @@ talk = record
 -- Publications
 
 data Kind : Set where
-  inproceedings article : Kind
+  inproceedings article report : Kind
 
 -- The volume a paper appeared in and the event it belongs to, as the
 -- bibliography files need them (official names, not display text).
@@ -85,20 +85,22 @@ record Publication : Set where
     publisher : Maybe String
     series    : Maybe String
     volume    : Maybe String
+    issue     : Maybe String
     pages     : Maybe (ℕ × ℕ)
     year      : ℕ
     url       : Maybe String
     doi       : Maybe String
     status    : Status
     artifacts : List (String × String)   -- label, URL
+    note      : Maybe String     -- a closing sentence, on the page only
     proceedings : Maybe Proceedings
 
 publication : Publication
 publication = record
   { kind = inproceedings; authors = []; title = ""; venue = ""; venueSite = nothing
-  ; address = nothing; publisher = nothing; series = nothing; volume = nothing
+  ; address = nothing; publisher = nothing; series = nothing; volume = nothing; issue = nothing
   ; pages = nothing; year = 1970; url = nothing; doi = nothing
-  ; status = published; artifacts = []; proceedings = nothing }
+  ; status = published; artifacts = []; note = nothing; proceedings = nothing }
 
 ------------------------------------------------------------------------
 -- Software

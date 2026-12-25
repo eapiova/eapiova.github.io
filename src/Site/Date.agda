@@ -132,3 +132,11 @@ showWhenShort (from d to e) =
   if (year d ≡ᵇ year e) ∧ (monthIndex (month d) ≡ᵇ monthIndex (month e))
   then show (day d) ++ "–" ++ showShort e
   else showShort d ++ " – " ++ showShort e
+
+-- The same with the year, for lists that are not grouped by year.
+showWhenShortYear : When → String
+showWhenShortYear w = showWhenShort w ++ " " ++ show (year (end w))
+  where
+  end : When → Date
+  end (on d)        = d
+  end (from _ to e) = e

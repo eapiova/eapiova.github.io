@@ -4,6 +4,7 @@
 
 module Site.Properties where
 
+open import Data.Bool.Base using (true)
 open import Data.List.Base using (List; map)
 open import Data.List.Membership.Propositional using (_∈_)
 open import Data.List.Relation.Unary.All using (All)
@@ -32,7 +33,8 @@ open import Site.Pages using (body)
 open import Content.Talks using (allTalks)
 
 ------------------------------------------------------------------------
--- Every page is generated, and every page but home is in the navigation.
+-- Every page is generated, and every page but home is in the navigation
+-- or hidden on purpose.
 
 pages-complete : ∀ p → p ∈ allPages
 pages-complete home         = here refl
@@ -44,15 +46,15 @@ pages-complete software     = there (there (there (there (there (here refl)))))
 pages-complete cv           = there (there (there (there (there (there (here refl))))))
 pages-complete contact      = there (there (there (there (there (there (there (here refl)))))))
 
-nav-complete : ∀ p → p ≡ home ⊎ p ∈ navigation
+nav-complete : ∀ p → p ≡ home ⊎ p ∈ navigation ⊎ isHidden p ≡ true
 nav-complete home         = inj₁ refl
-nav-complete research     = inj₂ (here refl)
-nav-complete publications = inj₂ (there (here refl))
-nav-complete talks        = inj₂ (there (there (here refl)))
-nav-complete teaching     = inj₂ (there (there (there (here refl))))
-nav-complete software     = inj₂ (there (there (there (there (here refl)))))
-nav-complete cv           = inj₂ (there (there (there (there (there (here refl))))))
-nav-complete contact      = inj₂ (there (there (there (there (there (there (here refl)))))))
+nav-complete research     = inj₂ (inj₂ refl)
+nav-complete publications = inj₂ (inj₁ (here refl))
+nav-complete talks        = inj₂ (inj₁ (there (here refl)))
+nav-complete teaching     = inj₂ (inj₁ (there (there (here refl))))
+nav-complete software     = inj₂ (inj₁ (there (there (there (here refl)))))
+nav-complete cv           = inj₂ (inj₂ refl)
+nav-complete contact      = inj₂ (inj₁ (there (there (there (there (here refl))))))
 
 ------------------------------------------------------------------------
 -- Distinct pages are written to distinct files.
@@ -110,6 +112,7 @@ citations-resolve today glivenko = from-yes (refAnchor glivenko ∈? anchors (bo
 citations-resolve today namor    = from-yes (refAnchor namor    ∈? anchors (body today publications))
 citations-resolve today ictcs    = from-yes (refAnchor ictcs    ∈? anchors (body today publications))
 citations-resolve today jlc      = from-yes (refAnchor jlc      ∈? anchors (body today publications))
+citations-resolve today dagstuhl26121 = from-yes (refAnchor dagstuhl26121 ∈? anchors (body today publications))
 
 -- Bibliography labels are distinct.
 labels-unique : Unique (map label allPubIds)
