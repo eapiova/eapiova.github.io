@@ -269,6 +269,8 @@ ul.inline li + li { margin-top: 0; }
   html { font-size: 1.15rem; }
   body { max-width: 38rem; padding: 0 1.25rem; }
   main { padding-top: 2.5rem; }
+  .site-name { flex-basis: 100%; }      /* the name on its own line, the pages below on one */
+  nav ul { font-size: min(1rem, 4.1vw); gap: 0 min(0.85rem, 2.6vw); }
   .entry { display: block; margin-left: 0; }
   .entry .when {
     display: block;
