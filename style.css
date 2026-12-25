@@ -1,27 +1,27 @@
 /*
-  One serif (Libertinus Serif, OFL), one mono for code (SiteMono, a subset of JuliaMono, OFL),
+  One sans (Libertinus Sans, OFL), one mono for code (SiteMono, a subset of JuliaMono, OFL),
   both served from fonts/.  Blue-black ink on cool white.  Dates and
   citation labels hang in a left margin; the home page title is set as an
   inference rule.  No scripts, no motion.  The HTML reads fine without this.
 */
 
 @font-face {
-  font-family: "Libertinus Serif";
-  src: url("fonts/LibertinusSerif-Regular.woff2") format("woff2");
+  font-family: "Libertinus Sans";
+  src: url("fonts/LibertinusSans-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Libertinus Serif";
-  src: url("fonts/LibertinusSerif-Italic.woff2") format("woff2");
+  font-family: "Libertinus Sans";
+  src: url("fonts/LibertinusSans-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "Libertinus Serif";
-  src: url("fonts/LibertinusSerif-Semibold.woff2") format("woff2");
+  font-family: "Libertinus Sans";
+  src: url("fonts/LibertinusSans-Bold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -64,7 +64,7 @@
 html {
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.25rem/1.55 "Libertinus Serif", "STIX Two Text", Georgia, serif;
+  font: 400 1.25rem/1.55 "Libertinus Sans", Optima, Candara, "Noto Sans", sans-serif;
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   -webkit-text-size-adjust: 100%;
