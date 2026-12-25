@@ -110,12 +110,12 @@ pubKey dagstuhl26121 = "blechschmidt-et-al-2026-dagstuhl-26121"
 
 data Asset : Set where
   cvPdf til26 tpp26 pc26 sstt26 pacman26 dagstuhl26 overlay25 ictcs25 : Asset
-  serifRegular serifItalic serifSemibold mono : Asset   -- referenced by the stylesheets
+  sansRegular sansItalic sansBold mono : Asset   -- referenced by the stylesheets
   plainStyle agdaStyle : Asset
 
 allAssets : List Asset
 allAssets = cvPdf ∷ tpp26 ∷ pc26 ∷ sstt26 ∷ pacman26 ∷ dagstuhl26 ∷ overlay25 ∷ ictcs25
-          ∷ serifRegular ∷ serifItalic ∷ serifSemibold ∷ mono
+          ∷ sansRegular ∷ sansItalic ∷ sansBold ∷ mono
           ∷ plainStyle ∷ agdaStyle ∷ til26 ∷ []
 
 assetPath : Asset → String
@@ -128,9 +128,9 @@ assetPath pacman26   = "files/slides/pacman-2026.pdf"
 assetPath dagstuhl26 = "files/slides/dagstuhl-26121.pdf"
 assetPath overlay25  = "files/slides/overlay-2025.pdf"
 assetPath ictcs25    = "files/slides/ictcs-2025.pdf"
-assetPath serifRegular  = "fonts/LibertinusSerif-Regular.woff2"
-assetPath serifItalic   = "fonts/LibertinusSerif-Italic.woff2"
-assetPath serifSemibold = "fonts/LibertinusSerif-Semibold.woff2"
+assetPath sansRegular   = "fonts/LibertinusSans-Regular.woff2"
+assetPath sansItalic    = "fonts/LibertinusSans-Italic.woff2"
+assetPath sansBold      = "fonts/LibertinusSans-Bold.woff2"
 assetPath mono          = "fonts/SiteMono-Regular.woff2"
 assetPath plainStyle    = "style.css"
 assetPath agdaStyle     = "agda.css"

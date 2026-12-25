@@ -224,7 +224,7 @@ document d today p = unlines (
   ∷ ("  <meta property=\"og:title\" content=\"" ++ escape (fullTitle p) ++ "\">")
   ∷ ("  <meta property=\"og:description\" content=\"" ++ escape (description p) ++ "\">")
   ∷ ("  <meta property=\"og:site_name\" content=\"" ++ siteName ++ "\">")
-  ∷ ("  <link rel=\"preload\" href=\"" ++ root d ++ assetPath serifRegular ++ "\" as=\"font\" type=\"font/woff2\" crossorigin>")
+  ∷ ("  <link rel=\"preload\" href=\"" ++ root d ++ assetPath sansRegular ++ "\" as=\"font\" type=\"font/woff2\" crossorigin>")
   ∷ ("  <link rel=\"stylesheet\" href=\"" ++ root d ++ assetPath (stylesheet d) ++ "\">")
   ∷ "</head>"
   ∷ "<body>"
