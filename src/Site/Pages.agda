@@ -125,6 +125,7 @@ homeBody : Date → List Block
 homeBody today =
   intro L.++ ( h2 (t "Upcoming") ∷ timeline (t "Nothing scheduled at the moment.") (upcomingNews today)
              ∷ h2 (t "Recent") ∷ timeline [] (recentNews today)
+             ∷ h2 (t "Education") ∷ education
              ∷ h2 (t "Contact") ∷ inlineList contactItems ∷ [])
 
 ------------------------------------------------------------------------

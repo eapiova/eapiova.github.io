@@ -61,6 +61,18 @@ intro =
   ∷ para (t "I work on formalised proof theory for modal logic, constructive and computable real analysis, nuclei for substructural logics and categorical logic.")
   ∷ []
 
+-- Shown on the home page and on the CV.
+education : Block
+education = entries
+    ( entry (tag "since 2024") nothing (just (t "PhD in Computer Science"))
+        (t "University of Verona. Thesis topic: proof theory for modal logic, formalised in Cubical Agda.") []
+    ∷ entry (tag "2023") nothing (just (t "MSc in Computer Science"))
+        (t "University of Padua, 110/110 summa cum laude, with an Erasmus+ exchange at Radboud University Nijmegen. Thesis: "
+         · it "A canonical normal form theorem for the type theory of regular categories" · t ".") []
+    ∷ entry (tag "2019") nothing (just (t "MSc in Mathematics"))
+        (t "University of Padua, 110/110. Thesis: " · it "Hedberg’s Theorem in the Minimalist Foundation" · t ".") []
+    ∷ [])
+
 contactItems : List Inlines
 contactItems = a (mail email) email ∷ a (mail personalEmail) personalEmail ∷ identifiers
 
@@ -112,13 +124,7 @@ teachingBody =
 cvBody : List Block
 cvBody =
     para (a (asset cvPdf) "PDF version")
-  ∷ h2 (t "Education")
-  ∷ ul ( (b "PhD in Computer Science" · t ", University of Verona, October 2024 - present. Logic group; supervisors: " · who zorzi · t " and " · who mastroeni · t ". Thesis topic: proof theory for modal logic, formalised in Cubical Agda.")
-       ∷ (b "MSc in Computer Science" · t ", University of Padua, April 2023, 110/110 summa cum laude (Erasmus+ exchange at Radboud University Nijmegen). Thesis: "
-          · it "A canonical normal form theorem for the type theory of regular categories" · t ".")
-       ∷ (b "MSc in Mathematics" · t ", University of Padua, April 2019, 110/110. Thesis: "
-          · it "Hedberg’s Theorem in the Minimalist Foundation" · t ".")
-       ∷ [])
+  ∷ h2 (t "Education") ∷ education
   ∷ h2 (t "Publications and talks")
   ∷ ul ( (t "See the complete " · a (page publications) "publications" · t " list.")
        ∷ (t "See the complete " · a (page talks) "talks" · t " list.")
